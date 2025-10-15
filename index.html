@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jilla Sai Chandana | Embedded Systems Engineer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #6c63ff;
+        --secondary-color: #4a44c9;
+        --accent-color: #ff6584;
+        --text-color: #333;
+        --text-light: #777;
+        --bg-color: #fff;
+        --bg-secondary: #f9f9f9;
+        --card-bg: #fff;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      .dark-mode {
+        --primary-color: #7d76ff;
+        --secondary-color: #5a54d6;
+        --accent-color: #ff7b95;
+        --text-color: #f0f0f0;
+        --text-light: #b0b0b0;
+        --bg-color: #121212;
+        --bg-secondary: #1e1e1e;
+        --card-bg: #252525;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+        transition: var(--transition);
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-weight: 600;
+        line-height: 1.3;
+        margin-bottom: 15px;
+      }
+
+      h1 {
+        font-size: 3rem;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--primary-color);
+        border-radius: 2px;
+      }
+
+      p {
+        margin-bottom: 15px;
+        color: var(--text-light);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 30px;
+        font-weight: 500;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn:hover {
+        background: var(--secondary-color);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+      }
+
+      .btn-outline:hover {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      /* Header & Navigation */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: var(--bg-color);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-links li {
+        margin-left: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 500;
+        position: relative;
+        transition: var(--transition);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        color: var(--text-color);
+        font-size: 1.2rem;
+        cursor: pointer;
+        margin-left: 20px;
+        transition: var(--transition);
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+        font-size: 1.5rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--bg-color) 0%,
+          var(--bg-secondary) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        max-width: 600px;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        margin-bottom: 10px;
+      }
+
+      .typing-text {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: var(--primary-color);
+        height: 2.2rem;
+      }
+
+      .typed-cursor {
+        color: var(--primary-color);
+      }
+
+      .hero-btns {
+        margin-top: 30px;
+      }
+
+      .hero-btns .btn {
+        margin-right: 15px;
+        margin-bottom: 15px;
+      }
+
+      .hero-image {
+        position: absolute;
+        right: 10%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 5px solid var(--primary-color);
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* About Section */
+      .about {
+        background: var(--bg-secondary);
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-img-container {
+        position: relative;
+      }
+
+      .about-img {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .about-img:hover {
+        transform: scale(1.02);
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+      }
+
+      .about-details {
+        margin-top: 30px;
+      }
+
+      .detail-item {
+        margin-bottom: 20px;
+      }
+
+      .detail-item h4 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+      }
+
+      /* Skills Section */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .skill-card {
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        text-align: center;
+        perspective: 1000px;
+        transform-style: preserve-3d;
+        transition: transform 0.6s;
+      }
+
+      .skill-card:hover {
+        transform: rotateY(10deg) rotateX(5deg);
+      }
+
+      .skill-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+
+      .skill-card h3 {
+        margin-bottom: 15px;
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .skill-tag {
+        background: var(--bg-secondary);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        color: var(--text-light);
+      }
+
+      /* Projects Section */
+      .projects {
+        background: var(--bg-secondary);
+      }
+
+      .project-filters {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+        gap: 10px;
+      }
+
+      .filter-btn {
+        padding: 8px 20px;
+        background: var(--card-bg);
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        background: var(--card-bg);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .project-img {
+        width: 100%;
+        height: 200px;
+        background: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+      }
+
+      .project-content {
+        padding: 20px;
+      }
+
+      .project-content h3 {
+        margin-bottom: 10px;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 15px 0;
+      }
+
+      .project-tech span {
+        background: var(--bg-secondary);
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+      }
+
+      /* Contact Section */
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        border-radius: 10px;
+        transition: var(--transition);
+      }
+
+      .contact-item:hover {
+        background: var(--bg-secondary);
+      }
+
+      .contact-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .contact-form {
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: var(--bg-color);
+        color: var(--text-color);
+        transition: var(--transition);
+        font-family: "Poppins", sans-serif;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-color);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+      }
+
+      textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .form-submit {
+        width: 100%;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--bg-secondary);
+        padding: 50px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-about p {
+        margin-bottom: 20px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: var(--transition);
+      }
+
+      .social-link:hover {
+        background: var(--secondary-color);
+        transform: translateY(-5px);
+      }
+
+      .footer-links h3,
+      .footer-contact h3 {
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .footer-contact p {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* Back to top button */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .back-to-top.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .modal.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        background: var(--bg-color);
+        width: 90%;
+        max-width: 800px;
+        border-radius: 10px;
+        padding: 30px;
+        position: relative;
+        transform: translateY(50px);
+        transition: var(--transition);
+      }
+
+      .modal.active .modal-content {
+        transform: translateY(0);
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-light);
+        transition: var(--transition);
+      }
+
+      .close-modal:hover {
+        color: var(--accent-color);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-image {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          position: fixed;
+          top: 80px;
+          left: 0;
+          width: 100%;
+          background: var(--bg-color);
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          box-shadow: var(--shadow);
+          transform: translateY(-100%);
+          opacity: 0;
+          transition: var(--transition);
+          z-index: 999;
+        }
+
+        .nav-links.active {
+          transform: translateY(0);
+          opacity: 1;
+        }
+
+        .nav-links li {
+          margin: 15px 0;
+        }
+
+        .hamburger {
+          display: block;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-btns .btn {
+          display: block;
+          width: 100%;
+          margin-right: 0;
+        }
+
+        .contact-item {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container nav-container">
+        <a href="#" class="logo">JSC</a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="hamburger" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <h1>Jilla Sai Chandana</h1>
+        <div class="typing-text">
+          <span id="typed-text"></span><span class="typed-cursor">|</span>
+        </div>
+        <p>
+          Passionate Electronics and Communication Engineering student
+          specializing in Embedded Systems, IoT, and Circuit Design.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="./profile.png" alt="Jilla Sai Chandana" />
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="about-content">
+          <div class="about-img-container">
+            <img
+              src="./image2.png"
+              alt="Jilla Sai Chandana"
+              class="about-img"
+            />
+          </div>
+
+          <div class="about-text">
+            <h3>Embedded Systems & IoT Enthusiast</h3>
+            <p>
+              Passionate Electronics and Communication Engineering student
+              specializing in Embedded Systems, IoT, and Circuit Design. Skilled
+              in C, Python, with hands-on experience in Arduino, ESP32, and
+              microcontroller programming. Proficient in sensor interfacing,
+              circuit simulation, and hardware troubleshooting.
+            </p>
+            <p>
+              Seeking an Embedded Systems or IoT internship to apply technical
+              skills in embedded C programming, real-time systems, and
+              hardware–software integration, while contributing to innovative
+              projects and enhancing practical knowledge.
+            </p>
+            <div class="about-details">
+              <div class="detail-item">
+                <h4>Education</h4>
+                <p>
+                  <strong
+                    >B.Tech in Electronics and Communication Engineering</strong
+                  ><br />
+                  NNRESGI | 2022 – Present | Hyderabad, India<br />
+                  CGPA: 9.45
+                </p>
+                <p>
+                  <strong>Intermediate | MPC</strong><br />
+                  Sri Chaitanya Jr Kalasala | 2020 – 2022 | Hyderabad, India<br />
+                  Percentage: 89.8%
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills-container">
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3>Programming Languages</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">C</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Embedded C</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <h3>Technologies</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Embedded Systems</span>
+              <span class="skill-tag">Internet of Things (IoT)</span>
+              <span class="skill-tag">Circuit Design</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3>Tools & Platforms</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Arduino</span>
+              <span class="skill-tag">ESP32</span>
+              <span class="skill-tag">Microcontroller Programming</span>
+              <span class="skill-tag">Sensor Interfacing</span>
+              <span class="skill-tag">Circuit Simulation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="embedded">
+            Embedded Systems
+          </button>
+          <button class="filter-btn" data-filter="iot">IoT</button>
+          <button class="filter-btn" data-filter="robotics">Robotics</button>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card" data-category="embedded,iot">
+            <div class="project-img">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="project-content">
+              <h3>Arduino-Based Smart Vacuum Cleaner Robot</h3>
+              <p>
+                Developed an autonomous smart vacuum cleaner robot using Arduino
+                UNO for automated floor cleaning applications.
+              </p>
+              <div class="project-tech">
+                <span>Arduino UNO</span>
+                <span>C Programming</span>
+                <span>Autonomous Navigation</span>
+              </div>
+              <ul>
+                <li>
+                  • Integrated ultrasonic sensors for obstacle detection and
+                  path navigation in real time.
+                </li>
+                <li>
+                  • Implemented motor control system using L298N motor driver
+                  and C programming.
+                </li>
+                <li>
+                  • Enhanced system efficiency, achieving up to 80% reduction in
+                  manual cleaning effort.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-card" data-category="embedded,iot">
+            <div class="project-img">
+              <i class="fas fa-eye"></i>
+            </div>
+            <div class="project-content">
+              <h3>
+                Real-Time Object Detection and Lane Tracking with ESP32-CAM
+              </h3>
+              <p>
+                Developed a real-time object detection and lane tracking system
+                using ESP32-CAM for an intelligent, low-cost embedded vision
+                solution.
+              </p>
+              <div class="project-tech">
+                <span>ESP32-CAM</span>
+                <span>YOLOv4</span>
+                <span>CNN</span>
+                <span>Arduino IDE</span>
+              </div>
+              <ul>
+                <li>
+                  • Integrated YOLOv4 algorithm for multi-object detection and
+                  CNNs for accurate lane tracking.
+                </li>
+                <li>
+                  • Implemented on-device video processing and wireless
+                  streaming via Wi-Fi.
+                </li>
+                <li>
+                  • Designed and programmed using Arduino IDE and Visual Studio
+                  Code.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="project-card" data-category="iot">
+            <div class="project-img">
+              <i class="fas fa-home"></i>
+            </div>
+            <div class="project-content">
+              <h3>Smart Home Automation System</h3>
+              <p>
+                Designed and implemented a comprehensive smart home automation
+                system using IoT technologies for remote monitoring and control.
+              </p>
+              <div class="project-tech">
+                <span>ESP8266</span>
+                <span>Blynk App</span>
+                <span>Relay Modules</span>
+                <span>Mobile App</span>
+              </div>
+              <ul>
+                <li>
+                  • Developed a system to control home appliances remotely via
+                  mobile application.
+                </li>
+                <li>
+                  • Integrated temperature, humidity, and motion sensors for
+                  environmental monitoring.
+                </li>
+                <li>
+                  • Implemented security features including intrusion detection
+                  and alert system.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Contact Me</h2>
+        <div class="contact-container">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <h3>Email</h3>
+                <p>
+                  <a href="mailto:chandanajilla123@gmail.com" class="email-link"
+                    >chandanajilla123@gmail.com</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div>
+                <h3>Phone</h3>
+                <p><a href="tel:+9182343611">+91 9182343611</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h3>Location</h3>
+                <p>Hyderabad, India</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fab fa-github"></i>
+              </div>
+              <div>
+                <h3>GitHub</h3>
+                <p>
+                  <a href="https://github.com/Chan412" target="_blank"
+                    >github.com/Chan412</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fab fa-linkedin"></i>
+              </div>
+              <div>
+                <h3>LinkedIn</h3>
+                <p>
+                  <a
+                    href="https://www.linkedin.com/in/jilla-chandana/"
+                    target="_blank"
+                    >linkedin.com/in/jilla-chandana/</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" class="form-control" required></textarea>
+              </div>
+              <button type="submit" class="btn form-submit">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-about">
+            <h3>Jilla Sai Chandana</h3>
+            <p>
+              Embedded Systems & IoT Enthusiast | Electronics and Communication
+              Engineering Student
+            </p>
+            <div class="social-links">
+              <a
+                href="https://github.com/Chan412"
+                class="social-link"
+                target="_blank"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/jilla-chandana/"
+                class="social-link"
+                target="_blank"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+            <h3>Contact Info</h3>
+            <p>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:chandanajilla123@gmail.com"
+                >chandanajilla123@gmail.com</a
+              >
+            </p>
+            <p>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+9182343611">+91 9182343611</a>
+            </p>
+            <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 Jilla Sai Chandana. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // DOM Elements
+      const themeToggle = document.getElementById("theme-toggle");
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.querySelector(".nav-links");
+      const backToTop = document.getElementById("backToTop");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+      const contactForm = document.getElementById("contactForm");
+      const typedTextElement = document.getElementById("typed-text");
+
+      // Typing Animation
+      const typingTexts = [
+        "Embedded Systems Engineer",
+        "IoT Developer",
+        "Electronics Enthusiast",
+      ];
+      let textIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeText() {
+        const currentText = typingTexts[textIndex];
+
+        if (isDeleting) {
+          typedTextElement.textContent = currentText.substring(
+            0,
+            charIndex - 1
+          );
+          charIndex--;
+        } else {
+          typedTextElement.textContent = currentText.substring(
+            0,
+            charIndex + 1
+          );
+          charIndex++;
+        }
+
+        if (!isDeleting && charIndex === currentText.length) {
+          setTimeout(() => (isDeleting = true), 1000);
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          textIndex = (textIndex + 1) % typingTexts.length;
+        }
+
+        setTimeout(typeText, isDeleting ? 50 : 100);
+      }
+
+      // Theme Toggle
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        const icon = themeToggle.querySelector("i");
+        if (document.body.classList.contains("dark-mode")) {
+          icon.classList.remove("fa-moon");
+          icon.classList.add("fa-sun");
+          localStorage.setItem("theme", "dark");
+        } else {
+          icon.classList.remove("fa-sun");
+          icon.classList.add("fa-moon");
+          localStorage.setItem("theme", "light");
+        }
+      });
+
+      // Check for saved theme preference
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.querySelector("i").classList.remove("fa-moon");
+        themeToggle.querySelector("i").classList.add("fa-sun");
+      }
+
+      // Mobile Menu Toggle
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        hamburger.querySelector("i").classList.toggle("fa-bars");
+        hamburger.querySelector("i").classList.toggle("fa-times");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          hamburger.querySelector("i").classList.add("fa-bars");
+          hamburger.querySelector("i").classList.remove("fa-times");
+        });
+      });
+
+      // Back to Top Button
+      window.addEventListener("scroll", () => {
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add("active");
+        } else {
+          backToTop.classList.remove("active");
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+
+      // Project Filtering
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Remove active class from all buttons
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          // Add active class to clicked button
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+
+          projectCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category").includes(filter)
+            ) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // Form Validation
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value;
+
+        if (name && email && subject && message) {
+          alert("Thank you for your message! I will get back to you soon.");
+          contactForm.reset();
+        } else {
+          alert("Please fill in all fields.");
+        }
+      });
+
+      // Smooth Scrolling for Navigation Links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Start typing animation
+      setTimeout(typeText, 1000);
+    </script>
+  </body>
+</html>
